@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitewarden, website security check</title>
+<meta name="description" content="Check a website for security gaps and get a clear report in English, French, German, Spanish or Chinese.">
+<meta name="theme-color" content="#17224A">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="hero">
+  <svg class="scene" viewBox="0 0 1280 780" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g class="beam"><path d="M1068 262-400 400v440z" fill="#2B3A75"/><path d="M1068 262-400 500v220z" fill="#3A4B8E"/></g>
+    <path d="M0 780v-36q320-40 640-12t640-36v84z" fill="#0E1735"/>
+    <g class="tower"><path d="m1034 712 16-406h56l16 406zM1026 292h104v16h-104zM1030 234l48-44 48 44z" fill="#0E1735"/><path d="M1044 232h68v60h-68z" fill="#FFC552"/><path d="M1044 232v60m34-60v60m34-60v60" stroke="#0E1735" stroke-width="6"/><rect x="1064" y="650" width="28" height="62" rx="14" fill="#FFC552"/></g>
+  </svg>
+  <header class="wrap top">
+    <a class="brand" href="/"><svg viewBox="0 0 36 38" aria-hidden="true"><path d="M6 13 18 3l12 10zM9 15h18v9H9z" fill="#FFC552"/><path d="M11 26h14l3 11H8z" fill="#EEF1FB"/></svg><span>Sitewarden</span></a>
+    <nav>
+      <a href="#report" data-t="sample_link" id="sample-link">Sample report</a>
+      <label class="lang"><span data-t="language">Language</span>
+        <select id="lang" autocomplete="off"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="zh" lang="zh">中文</option></select>
+      </label>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1 data-t="h1">Someone should be watching your website</h1>
+    <p class="lead" data-t="lead">Sitewarden looks for open doors, then tells you how to close them.</p>
+    <form id="form" novalidate>
+      <fieldset id="fields">
+        <div class="row">
+          <input id="host" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" aria-label="Website address" data-label="address" aria-describedby="error">
+          <button class="primary" data-t="scan">Start scan</button>
+        </div>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="quick" checked><span><b data-t="quick">Quick scan</b><small data-t="quick_note">Connection, domain and home page</small></span></label>
+          <label><input type="radio" name="mode" value="full"><span><b data-t="full">Full scan</b><small data-t="full_note">Also looks for exposed files. Needs proof of ownership</small></span></label>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent"><span data-t="consent">I own this website or have permission to test it</span></label>
+      </fieldset>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="status" class="status" role="status"></p>
+    </form>
+    <section id="verify" class="verify" hidden tabindex="-1"></section>
+  </main>
+</div>
+<section id="report" class="report" tabindex="-1"></section>
+<footer class="wrap"><p data-t="footer">Only scan websites you own or are allowed to test.</p></footer>
+</body>
+</html>
