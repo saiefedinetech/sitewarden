@@ -9,7 +9,7 @@
 "copy":"Kopieren","copied":"Kopiert","sample_title":"Beispielbericht","sample_note":"Dies ist ein Beispiel, keine echte Prüfung.",
 "report_title":"Sicherheitsbericht für {host}","pdf":"Als PDF speichern","data":"Daten herunterladen","out_of":"von 100, Note {grade}","score_none":"Keine Punktzahl",
 "passed_count":"Bestanden: {n}","scanned_on":"Geprüft am {date}","why":"Warum das wichtig ist","fix":"So beheben Sie es","example":"Beispiel",
-"passed_title":"Bestandene Prüfungen","unchecked_title":"Nicht geprüft","unchecked_note":"Die Website oder ihre Domain gab dazu keine verwertbare Antwort.",
+"passed_title":"Bestandene Prüfungen","unchecked_title":"Nicht geprüft","unchecked_note":"Diese Punkte gelten nicht für diese Adresse, oder die Website gab keine verwertbare Antwort.",
 "none_found":"Die durchgeführten Prüfungen fanden keine Probleme.","partial":"Die Website antwortete mit einem Fehler oder blockierte die Prüfung (Status {status}). Die Seite wurde nicht bewertet, daher gibt es keine Punktzahl.",
 "previous":"Vorherige Punktzahl auf diesem Gerät: {score}","limits":"Dies ist eine automatische Prüfung von außen. Sie findet nicht jede Schwachstelle und ersetzt keinen Penetrationstest.",
 "footer":"Prüfen Sie nur Websites, die Ihnen gehören oder die Sie testen dürfen."},

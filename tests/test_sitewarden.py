@@ -129,6 +129,25 @@ def test_scan_demo_site(demo, monkeypatch):
 
 # ---- API ----
 
+def test_platform_subdomains():
+    assert net.on_shared_domain("shop.onrender.com") and net.on_shared_domain("me.github.io")
+    assert not net.on_shared_domain("www.example.com") and not net.on_shared_domain("shop.example.co.uk")
+
+
+def test_error_page_is_not_judged(monkeypatch):
+    async def resolve(_):
+        return "8.8.8.8"
+
+    async def fetch(url, verify=True):
+        return Page(url if url.startswith("https") else url.replace("http", "https", 1), 503, httpx.Headers(), b"")
+    monkeypatch.setattr(net, "resolve", resolve)
+    monkeypatch.setattr(net, "fetch", fetch)
+    monkeypatch.setattr(scanner, "certificate", lambda *_: ("ok", 60))
+    monkeypatch.setattr(scanner, "old_tls", lambda *_: [])
+    r = asyncio.run(scanner.scan("shop.onrender.com"))
+    assert (r["score"], r["findings"], r["partial"]) == (None, [], True)
+
+
 def test_needs_authorization():
     r = TestClient(main.app).post("/api/scan", json={"host": "example.com"})
     assert (r.status_code, r.json()["error"]) == (403, "not_authorized")

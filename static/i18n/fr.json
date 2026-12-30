@@ -9,7 +9,7 @@
 "copy":"Copier","copied":"Copié","sample_title":"Exemple de rapport","sample_note":"Ceci est un exemple, pas une analyse réelle.",
 "report_title":"Rapport de sécurité pour {host}","pdf":"Enregistrer en PDF","data":"Télécharger les données","out_of":"sur 100, note {grade}","score_none":"Pas de score",
 "passed_count":"Réussis : {n}","scanned_on":"Analysé le {date}","why":"Pourquoi c’est important","fix":"Comment corriger","example":"Exemple",
-"passed_title":"Contrôles réussis","unchecked_title":"Non vérifié","unchecked_note":"Le site ou son domaine n’a pas donné de réponse exploitable pour ces points.",
+"passed_title":"Contrôles réussis","unchecked_title":"Non vérifié","unchecked_note":"Ces points ne s’appliquent pas à cette adresse, ou le site n’a pas donné de réponse exploitable.",
 "none_found":"Aucun problème trouvé dans les contrôles effectués.","partial":"Le site a renvoyé une erreur ou bloqué l’analyse (code {status}). La page n’a pas été évaluée, il n’y a donc pas de score.",
 "previous":"Score précédent sur cet appareil : {score}","limits":"Il s’agit d’un contrôle externe automatisé. Il ne détecte pas toutes les failles et ne remplace pas un test d’intrusion.",
 "footer":"N’analysez que les sites qui vous appartiennent ou que vous êtes autorisé à tester."},

@@ -4,6 +4,8 @@ Website security scanner, built with Python and FastAPI.
 
 Sitewarden checks a website from the outside and explains what is wrong and how to fix it, in English, French, German, Spanish or Chinese.
 
+**Live app:** https://sitewarden.onrender.com (free hosting, so the first visit can take about a minute)
+
 Created by **Saiefedine Nefzi**: [LinkedIn](https://www.linkedin.com/in/saiefedine-nefzi-4678a1413/) · [GitHub](https://github.com/saiefedinetech)
 
 ![Sitewarden](docs/banner.png)
@@ -44,7 +46,7 @@ Run one instance: scan limits are held in memory.
 
 ## Scan types
 
-- **Quick:** HTTPS, certificate, TLS versions, SPF, DMARC, and the home page's headers, cookies, forms and scripts.
+- **Quick:** HTTPS, certificate, TLS versions, SPF and DMARC (on your own domain), and the home page's headers, cookies, forms and scripts.
 - **Full:** also looks for exposed secrets, backups, debug pages, open folders and unsafe data sharing.
   It runs only after the owner publishes a code in a file or DNS record.
 

@@ -9,7 +9,7 @@
 "copy":"复制","copied":"已复制","sample_title":"示例报告","sample_note":"这是示例，并非真实扫描结果。",
 "report_title":"{host} 安全报告","pdf":"保存为 PDF","data":"下载数据","out_of":"满分 100，等级 {grade}","score_none":"无评分",
 "passed_count":"已通过：{n}","scanned_on":"扫描时间：{date}","why":"为什么重要","fix":"如何修复","example":"示例",
-"passed_title":"已通过的检查","unchecked_title":"未检查","unchecked_note":"网站或其域名未对这些项目给出可用的响应。",
+"passed_title":"已通过的检查","unchecked_title":"未检查","unchecked_note":"这些项目不适用于此地址，或网站没有给出可用的响应。",
 "none_found":"已执行的检查未发现问题。","partial":"网站返回了错误或阻止了扫描（状态码 {status}）。由于未评估页面，因此没有评分。",
 "previous":"此设备上的上次评分：{score}","limits":"这是自动化的外部检查，无法发现所有弱点，也不能代替渗透测试。",
 "footer":"请只扫描您拥有或获准测试的网站。"},

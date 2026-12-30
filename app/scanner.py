@@ -399,14 +399,14 @@ async def scan(host: str, deep: bool = False) -> dict:
             res.add("tls", "tls_old", versions=", ".join(old))
         else:
             res.ok("tls")
-        if secure_page and secure_page.scheme == "https":
+        if secure_page and secure_page.scheme == "https" and secure_page.status < 400:
             check_hsts(secure_page, res)
 
     # An error or bot-protection page is not the real site: do not judge it as one.
     readable = page.status < 400
     if readable:
         check_page(page, res)
-    if host != "localhost":
+    if host != "localhost" and not net.on_shared_domain(host):
         await check_email(host, res)
     if deep:
         same = page.host in (host, "www." + host)

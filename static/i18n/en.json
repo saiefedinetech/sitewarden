@@ -9,7 +9,7 @@
 "copy":"Copy","copied":"Copied","sample_title":"Sample report","sample_note":"This is an example, not a real scan.",
 "report_title":"Security report for {host}","pdf":"Save as PDF","data":"Download data","out_of":"out of 100, grade {grade}","score_none":"No score",
 "passed_count":"Passed: {n}","scanned_on":"Scanned on {date}","why":"Why it matters","fix":"How to fix it","example":"Example",
-"passed_title":"Passed checks","unchecked_title":"Not checked","unchecked_note":"The website or its domain did not give a usable answer for these.",
+"passed_title":"Passed checks","unchecked_title":"Not checked","unchecked_note":"These did not apply to this address, or the website gave no usable answer.",
 "none_found":"No issues found in the checks that ran.","partial":"The website answered with an error or blocked the scan (status {status}). The page was not judged, so there is no score.",
 "previous":"Previous score on this device: {score}","limits":"This is an automated outside check. It does not find every weakness and does not replace a penetration test.",
 "footer":"Only scan websites you own or are allowed to test."},

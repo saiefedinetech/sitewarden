@@ -25,6 +25,7 @@ USER_AGENT = "Sitewarden/1.0 (authorized website security check)"
 MAX_BODY = 1_000_000
 TIMEOUT = httpx.Timeout(8.0, connect=5.0)
 PSL = PublicSuffixList()
+ICANN = PublicSuffixList(only_icann=True)
 HOST_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$")
 NAT64 = ipaddress.ip_network("64:ff9b::/96")
 
@@ -86,6 +87,11 @@ async def resolve(host: str) -> str:
 
 def site_of(host: str) -> str:
     return PSL.privatesuffix(host) or host
+
+
+def on_shared_domain(host: str) -> bool:
+    """True for names such as shop.onrender.com, whose DNS belongs to the platform."""
+    return (ICANN.privatesuffix(host) or host) != site_of(host)
 
 
 def trusted_context() -> ssl.SSLContext:
