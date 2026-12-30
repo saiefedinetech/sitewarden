@@ -11,6 +11,7 @@ from pathlib import Path
 import dns.exception
 import httpx
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -23,6 +24,7 @@ STATIC = Path(__file__).parent.parent / "static"
 SECRET = (os.getenv("SECRET_KEY") or secrets.token_hex(32)).encode()
 SCANS_PER_HOUR = int(os.getenv("SCANS_PER_HOUR", "20"))
 COOKIE = "sv_client"
+MAX_REQUEST = 8192
 slots = asyncio.Semaphore(3)
 history: dict[str, deque] = defaultdict(deque)
 
@@ -37,9 +39,21 @@ async def scan_error(_, exc: ScanError):
     return JSONResponse({"error": exc.code}, STATUS.get(exc.code, 422))
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_input(*_):
+    return JSONResponse({"error": "invalid_host"}, 422)  # Never echo what was sent.
+
+
+def too_large(request: Request) -> bool:
+    if request.method in ("GET", "HEAD"):
+        return False
+    length = request.headers.get("content-length", "")
+    return not length.isdigit() or int(length) > MAX_REQUEST
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
-    r = await call_next(request)
+    r = JSONResponse({"error": "invalid_host"}, 413) if too_large(request) else await call_next(request)
     r.headers["Content-Security-Policy"] = (
         "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; "
         "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
@@ -66,8 +80,14 @@ def limit(key: str, allowed: int):
 
 
 def visitor(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    return forwarded or (request.client.host if request.client else "unknown")
+    # Render sits behind Cloudflare, which always overwrites this header.
+    # X-Forwarded-For can be invented by the visitor, so it is only a fallback.
+    if os.getenv("RENDER"):
+        address = (request.headers.get("cf-connecting-ip")
+                   or request.headers.get("x-forwarded-for", "").split(",")[0]).strip()
+        if address:
+            return address[:64]
+    return (request.client.host if request.client else "unknown")
 
 
 def token_for(client: str, host: str) -> str:

@@ -1,4 +1,5 @@
 import asyncio
+import gzip
 import json
 import re
 import threading
@@ -127,6 +128,20 @@ def test_scan_demo_site(demo, monkeypatch):
     assert "fake" not in json.dumps(r)  # Secrets are never copied into a report.
 
 
+def test_compressed_reply_is_capped():
+    bomb = gzip.compress(b"a" * 20_000_000)
+    assert len(net.unpack(bomb, "gzip", 1000)) == 1000
+    assert net.unpack(gzip.compress(b"hello"), "gzip", 1000) == b"hello"
+    assert net.unpack(b"plain", "", 1000) == b"plain"
+
+
+def test_old_php():
+    assert "php_outdated" in judge({"x-powered-by": "PHP/7.4.33"})
+    assert "php_outdated" in judge({"x-powered-by": "PHP/7.4"})
+    assert "php_outdated" not in judge({"x-powered-by": "PHP/8.5.1"})
+    assert "php_outdated" not in judge({"x-powered-by": "PHP/9.0"})
+
+
 # ---- API ----
 
 def test_platform_subdomains():
@@ -173,6 +188,27 @@ def test_rate_limit(monkeypatch):
     c = TestClient(main.app)
     codes = [c.post("/api/scan", json={"host": "example.com", "authorized": True}).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
+
+
+def test_limit_ignores_invented_address(monkeypatch):
+    monkeypatch.setattr(main, "SCANS_PER_HOUR", 2)
+    monkeypatch.setenv("RENDER", "true")
+
+    async def fake(host, deep):
+        return {}
+    monkeypatch.setattr(scanner, "scan", fake)
+    c = TestClient(main.app)
+    codes = [c.post("/api/scan", json={"host": f"s{i}.example.com", "authorized": True},
+                    headers={"X-Forwarded-For": f"9.9.9.{i}", "CF-Connecting-IP": "8.8.8.8"}).status_code for i in range(3)]
+    assert codes == [200, 200, 429]
+
+
+def test_large_request_refused():
+    c = TestClient(main.app)
+    assert c.post("/api/scan", content=b"a" * 9000).status_code == 413
+    assert c.post("/api/scan", content=iter([b"a"])).status_code == 413
+    r = c.post("/api/scan", json={"host": "b" * 3000})
+    assert r.status_code == 422 and "bbb" not in r.text
 
 
 def test_own_headers():

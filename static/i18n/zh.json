@@ -36,6 +36,7 @@
 "nosniff_missing":["浏览器可能猜测文件类型","看似无害的文件可能被当作代码处理。","添加 X-Content-Type-Options 响应头。"],
 "referrer_missing":["没有页面地址共享规则","现代浏览器默认会加以限制，但旧浏览器可能把完整页面地址发送给其他网站。","添加 Referrer-Policy 响应头。"],
 "version_leak":["软件版本可见","网站透露了：{value}。攻击者会据此查找已知弱点。","在服务器设置中隐藏版本号，并保持软件更新。"],
+"php_outdated":["PHP 版本已停止支持", "PHP {version} 不再获得官方安全更新，新发现的弱点将一直存在。", "请让主机商切换到受支持的 PHP 版本。请先更新网站软件并在副本上测试，因为旧插件可能无法运行。"],
 "cookie_secure":["Cookie 可能以未加密方式传输","缺少 Secure 设置：{names}。","为这些 Cookie 添加 Secure。"],
 "cookie_httponly":["脚本可以读取 Cookie","缺少 HttpOnly 设置：{names}。如果其中有登录 Cookie，插入的代码可能将其窃取。","为页面脚本不需要的所有 Cookie 添加 HttpOnly。"],
 "cookie_samesite":["Cookie 没有跨站规则","缺少 SameSite 设置：{names}。其行为将取决于浏览器。","添加 SameSite=Lax，敏感 Cookie 使用 Strict。"],

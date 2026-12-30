@@ -36,6 +36,7 @@
 "nosniff_missing":["Los navegadores pueden adivinar tipos de archivo","Un archivo que parece inofensivo podría tratarse como código.","Añada la cabecera X-Content-Type-Options."],
 "referrer_missing":["No hay regla para compartir direcciones de páginas","Los navegadores modernos lo limitan por defecto, pero los antiguos pueden enviar la dirección completa a otros sitios.","Añada una cabecera Referrer-Policy."],
 "version_leak":["Las versiones de software son visibles","El sitio revela: {value}. Los atacantes usan estos datos para buscar debilidades conocidas.","Oculte los números de versión en la configuración del servidor y mantenga el software actualizado."],
+"php_outdated":["PHP ya no tiene soporte", "PHP {version} ya no recibe actualizaciones de seguridad oficiales, por lo que las debilidades nuevas quedan abiertas.", "Pida a su proveedor que cambie a una versión de PHP con soporte. Antes, actualice el software del sitio y pruebe una copia, porque los plugins antiguos pueden fallar."],
 "cookie_secure":["Hay cookies que pueden viajar sin cifrar","Falta el ajuste Secure: {names}.","Añada Secure a estas cookies."],
 "cookie_httponly":["Los scripts pueden leer cookies","Falta el ajuste HttpOnly: {names}. Si alguna es de inicio de sesión, un código insertado podría robarla.","Añada HttpOnly a las cookies que los scripts no necesiten."],
 "cookie_samesite":["Hay cookies sin regla entre sitios","Falta el ajuste SameSite: {names}. El comportamiento depende entonces del navegador.","Añada SameSite=Lax, o Strict para cookies sensibles."],

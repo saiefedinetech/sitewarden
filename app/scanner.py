@@ -5,7 +5,7 @@ import socket
 import ssl
 import time
 import warnings
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -31,12 +31,15 @@ SEVERITY = {
     "redirect_missing": "high", "tls_old": "medium", "hsts_missing": "medium", "hsts_short": "low",
     "spf_missing": "medium", "spf_open": "high", "dmarc_missing": "medium", "dmarc_none": "low",
     "csp_missing": "medium", "csp_weak": "low", "frame_missing": "medium",
-    "nosniff_missing": "low", "referrer_missing": "low", "version_leak": "low",
+    "nosniff_missing": "low", "referrer_missing": "low", "version_leak": "low", "php_outdated": "high",
     "cookie_secure": "medium", "cookie_httponly": "low", "cookie_samesite": "low",
     "mixed_content": "medium", "form_insecure": "high", "sri_missing": "low",
     "env_exposed": "critical", "git_exposed": "critical", "backup_exposed": "critical",
     "debug_exposed": "medium", "listing_exposed": "medium", "cors_open": "high",
 }
+# Last day of official security updates, from php.net/supported-versions.php
+PHP_END = {(8, 1): date(2025, 12, 31), (8, 2): date(2026, 12, 31), (8, 3): date(2027, 12, 31),
+           (8, 4): date(2028, 12, 31), (8, 5): date(2029, 12, 31)}
 ORDER = ["critical", "high", "medium", "low"]
 WEIGHT = {"critical": 40, "high": 20, "medium": 8, "low": 3}
 
@@ -161,6 +164,11 @@ def check_page(page: Page, res: Result):
         leaks.append(markup.generator)
     if leaks:
         res.add("banner", "version_leak", value=", ".join(leaks)[:120])
+        php = re.search(r"\bPHP/(\d+)\.(\d+)", " ".join(leaks))
+        if php:
+            branch = int(php[1]), int(php[2])
+            if branch < min(PHP_END) or date.today() > PHP_END.get(branch, date.max):
+                res.add("banner", "php_outdated", version=f"{branch[0]}.{branch[1]}")
     else:
         res.ok("banner")
 
@@ -309,7 +317,7 @@ PROBES = [
     ("backups", "backup_exposed", "/dump.sql", is_sql),
     ("backups", "backup_exposed", "/database.sql", is_sql),
     ("backups", "backup_exposed", "/backup.zip", lambda b: b.startswith(b"PK\x03\x04")),
-    ("backups", "backup_exposed", "/backup.tar.gz", lambda b: b.startswith(b"\x1f\x8b")),
+    ("backups", "backup_exposed", "/backup.tar.gz", lambda b: b.startswith(b"\x1f\x8b") or b[257:262] == b"ustar"),
     ("backups", "backup_exposed", "/wp-config.php.bak", lambda b: b"DB_PASSWORD" in b and not looks_html(b)),
     ("debug", "debug_exposed", "/phpinfo.php", lambda b: b"phpinfo()" in b and b"PHP Version" in b),
     ("debug", "debug_exposed", "/server-status", lambda b: b"Apache Server Status" in b),
@@ -391,7 +399,8 @@ async def scan(host: str, deep: bool = False) -> dict:
             res.ok("cert")
         # A closed port 80 is safe: nothing is served without encryption.
         if plain_page and plain_page.scheme == "http":
-            res.add("redirect", "redirect_missing")
+            if plain_page.status < 400:
+                res.add("redirect", "redirect_missing")
         elif plain_page or plain_error == "unreachable":
             res.ok("redirect")
         old = await asyncio.to_thread(old_tls, ip, host)
@@ -405,7 +414,7 @@ async def scan(host: str, deep: bool = False) -> dict:
     # An error or bot-protection page is not the real site: do not judge it as one.
     readable = page.status < 400
     if readable:
-        check_page(page, res)
+        await asyncio.to_thread(check_page, page, res)
     if host != "localhost" and not net.on_shared_domain(host):
         await check_email(host, res)
     if deep:

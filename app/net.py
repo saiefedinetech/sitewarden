@@ -9,6 +9,7 @@ import os
 import re
 import socket
 import ssl
+import zlib
 from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
 
@@ -106,6 +107,18 @@ def unverified_context() -> ssl.SSLContext:
     return ctx
 
 
+def unpack(data: bytes, encoding: str, limit: int) -> bytes:
+    """Decompress at most `limit` bytes, so a tiny reply cannot fill the memory."""
+    if encoding.strip().lower() not in ("gzip", "x-gzip", "deflate"):
+        return data[:limit]
+    for window in (47, -15):  # gzip or zlib, then the headerless form some servers send
+        try:
+            return zlib.decompressobj(window).decompress(data, limit)
+        except zlib.error:
+            continue
+    return b""
+
+
 @dataclass
 class Page:
     url: str
@@ -144,6 +157,7 @@ async def fetch_once(url: str, verify: bool = True, limit: int = MAX_BODY,
         "Host": host if default else f"{host}:{port}",
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Encoding": "gzip",
         **(headers or {}),
     }
     ctx = trusted_context() if verify else unverified_context()
@@ -152,11 +166,12 @@ async def fetch_once(url: str, verify: bool = True, limit: int = MAX_BODY,
         async with client.stream("GET", target, headers=sent,
                                  extensions={"sni_hostname": host}) as r:
             body = bytearray()
-            async for chunk in r.aiter_bytes(16384):
+            async for chunk in r.aiter_raw(16384):
                 body += chunk
                 if len(body) >= limit:
                     break
-            return Page(url, r.status_code, r.headers, bytes(body[:limit]),
+            body = unpack(bytes(body[:limit]), r.headers.get("content-encoding", ""), limit)
+            return Page(url, r.status_code, r.headers, body,
                         r.headers.get_list("set-cookie"))
 
 

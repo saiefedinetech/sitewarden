@@ -36,6 +36,7 @@
 "nosniff_missing":["Browsers may guess file types","A harmless looking upload could be treated as code.","Add the X-Content-Type-Options header."],
 "referrer_missing":["No rule for sharing page addresses","Modern browsers limit this by default, but older ones may send full page addresses to other websites.","Add a Referrer-Policy header."],
 "version_leak":["Software versions are visible","The website reveals: {value}. Attackers use this to look up known weaknesses.","Hide version numbers in the server settings and keep the software updated."],
+"php_outdated":["PHP is no longer supported", "PHP {version} no longer gets official security updates, so newly found weaknesses stay open.", "Ask your host to switch to a supported PHP version. Update the site's software first and test a copy, because old plugins can break."],
 "cookie_secure":["Cookies can travel without encryption","Missing the Secure setting: {names}.","Add Secure to these cookies."],
 "cookie_httponly":["Scripts can read cookies","Missing the HttpOnly setting: {names}. If one is a login cookie, inserted code could steal it.","Add HttpOnly to every cookie that page scripts do not need."],
 "cookie_samesite":["Cookies have no cross-site rule","Missing the SameSite setting: {names}. Behaviour then depends on the browser.","Add SameSite=Lax, or Strict for sensitive cookies."],
