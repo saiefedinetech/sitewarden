@@ -75,3 +75,7 @@ Then scan `localhost`. Local targets are always refused on Render.
 ## Add a language
 
 Copy `static/i18n/en.json`, translate the values, then add the code to `LANGS` in `static/app.js` and the menu in `static/index.html`.
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE). Familjen Grotesk font: its own free licence, in `static/fonts/LICENSE.txt`.
